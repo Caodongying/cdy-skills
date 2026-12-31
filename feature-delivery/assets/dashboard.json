@@ -1,0 +1,13 @@
+{
+  "paths": ["."],
+  "modules": [
+    {"id":"test","name":"测试","role":"检查功能是否符合预期","match":"(^|/)(tests?|spec)/|[._](test|spec)[.]"},
+    {"id":"ui","name":"界面","role":"展示结果，接收用户操作","match":"^(web|ui|frontend)/"},
+    {"id":"app","name":"业务逻辑","role":"处理请求和数据","match":"^(src|api|backend)/"}
+  ],
+  "flows": [{"name":"用户操作","modules":["ui","app"]}],
+  "stages": [
+    {"id":"core","name":"打通主要操作","parts":{"业务逻辑":"^(src|api|backend)/","界面":"^(web|ui|frontend)/"},"accept":"用一组已知输入验证输出和错误提示。"},
+    {"id":"verify","name":"回归验证","parts":{"测试":"(^|/)(tests?|spec)/|[._](test|spec)[.]"},"accept":"原有功能和新增用例均通过，列出测试结果。"}
+  ]
+}
